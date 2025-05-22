@@ -72,14 +72,14 @@ export const getAllProducts = async (req, res) => {
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
-
-    return handleResponse(
-      res,
-      200,
-      true,
-      "Products retrieved successfully",
-      products
-    );
+    const totalProducts = await Products.countDocuments();
+    const totalPages = Math.ceil(totalProducts / limit);
+    return handleResponse(res, 200, true, "Products retrieved successfully", {
+      products,
+      totalProducts,
+      currentPage:page,
+      totalPages,
+    });
   } catch (error) {
     console.error("Error retrieving products:", error);
     return handleResponse(res, 500, false, "Error retrieving products", {
@@ -203,7 +203,9 @@ export const getProductsByCategory = async (req, res) => {
     const limit = parseInt(req.query.limit, 10) || 10;
     const skip = (page - 1) * limit;
 
-    const products = await Products.find({ categoryId }).skip(skip).limit(limit);
+    const products = await Products.find({ categoryId })
+      .skip(skip)
+      .limit(limit);
     if (!products || products.length === 0) {
       return handleResponse(
         res,
@@ -216,13 +218,13 @@ export const getProductsByCategory = async (req, res) => {
     const totalProducts = await Products.countDocuments({ categoryId });
     const totalPages = Math.ceil(totalProducts / limit);
 
-    return handleResponse(
-      res,
-      200,
-      true,
-      "Products retrieved successfully",
-      { products, totalProducts, totalPages, currentPage: page, limit }
-    );
+    return handleResponse(res, 200, true, "Products retrieved successfully", {
+      products,
+      totalProducts,
+      totalPages,
+      currentPage: page,
+      limit,
+    });
   } catch (error) {
     console.error("Error retrieving products by category:", error);
     return handleResponse(
