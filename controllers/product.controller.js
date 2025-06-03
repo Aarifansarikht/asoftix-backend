@@ -69,6 +69,7 @@ export const getAllProducts = async (req, res) => {
     const skip = (page - 1) * limit;
 
     const products = await Products.find()
+      .populate("categoryId", "categoryName description")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -204,6 +205,7 @@ export const getProductsByCategory = async (req, res) => {
     const skip = (page - 1) * limit;
 
     const products = await Products.find({ categoryId })
+      .populate("categoryId", "categoryName description")
       .skip(skip)
       .limit(limit);
     if (!products || products.length === 0) {
