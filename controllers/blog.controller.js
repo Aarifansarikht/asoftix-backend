@@ -161,3 +161,32 @@ export const deleteBlog = async (req, res) => {
     });
   }
 };
+
+// Get a blog by slug
+export const getBlogBySlug = async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    // Fetch the blog using the slug
+    const blog = await Blogs.findOne({ slug });
+
+    // Check if blog exists
+    if (!blog) {
+      return handleResponse(res, 404, false, "Blog not found");
+    }
+    return handleResponse(res, 200, true, "Successfully found blog", {
+      blog,
+    });
+  } catch (error) {
+    console.error("Error fetching blog by slug:", error);
+    return handleResponse(
+      res,
+      500,
+      false,
+      "Error while fetching blog by slug",
+      {
+        error: error.message,
+      }
+    );
+  }
+};
