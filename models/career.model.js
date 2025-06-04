@@ -8,6 +8,7 @@ const careerSchema = new mongoose.Schema(
     experience: { type: String },
     qualification: { type: String },
     phone: { type: String },
+    email: { type: String },
     resume: { type: String },
   },
   { versionKey: false, timestamps: true }

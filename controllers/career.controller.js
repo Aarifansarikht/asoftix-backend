@@ -4,9 +4,9 @@ import { handleResponse } from "../utils/handleResponse.js";
 //submit career
 export const submitCareer = async (req, res) => {
   try {
-    const { name, age, address, experience, qualification, resume } = req.body;
+    const { name, age, address, experience, qualification, resume, phone, email } = req.body;
 
-    if (!name || !age || !address || !experience || !qualification || !resume) {
+    if (!name || !age || !address || !experience || !qualification || !resume || !phone || !email) {
       return handleResponse(res, 400, false, "All fields are required");
     }
 
@@ -17,6 +17,8 @@ export const submitCareer = async (req, res) => {
       experience,
       qualification,
       resume,
+      phone,
+      email
     });
     await newCareer.save();
 
