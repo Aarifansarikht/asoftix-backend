@@ -12,10 +12,10 @@ export const sendContactUsEmail = async (req, res) => {
       });
     }
 
-    const subject = `Contact Us Form Submission from ${firstName} ${lastName}`;
+    const subject = `Inquiry from ${firstName} ${lastName}`;
     const text = `Name: ${firstName} ${lastName}\nContact: ${contact}\nEmail: ${email}\nMessage: ${message}`;
 
-    await sendEmail( subject, text);
+    await sendEmail(subject, text);
     return handleResponse(res, 200, true, "Email sent successfully");
   } catch (error) {
     console.error("Error sending email:", error);
