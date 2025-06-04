@@ -6,7 +6,7 @@ export const submitCareer = async (req, res) => {
   try {
     const { name, age, address, experience, qualification, resume, phone, email } = req.body;
 
-    if (!name || !age || !address || !experience || !qualification || !resume || !phone || !email) {
+    if (!name || !age || !address || !qualification || !resume || !phone || !email) {
       return handleResponse(res, 400, false, "All fields are required");
     }
 
