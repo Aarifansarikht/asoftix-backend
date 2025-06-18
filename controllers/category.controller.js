@@ -53,30 +53,49 @@ export const createCategory = async (req, res) => {
 // Get All Product Categories
 export const getAllCategories = async (req, res) => {
   try {
-    // Extract page and limit from query parameters, set defaults if not provided
     const page = parseInt(req.query.page, 10) || 1;
     const limit = parseInt(req.query.limit, 10) || 10;
-
-    // Calculate the starting index
     const skip = (page - 1) * limit;
 
-    // Fetch categories with pagination
-    const categories = await Categories.find().skip(skip).limit(limit);
+    // Aggregation pipeline to fetch categories and count associated products
+    const categoriesWithProductCount = await Categories.aggregate([
+      {
+        $lookup: {
+          from: "products", // The collection name for Products (usually lowercase and plural)
+          localField: "_id",
+          foreignField: "categoryId",
+          as: "products",
+        },
+      },
+      {
+        $addFields: {
+          productCount: { $size: "$products" }, // Add a new field productCount
+        },
+      },
+      {
+        $project: {
+          products: 0, // Exclude the actual products array if not needed in the final response
+        },
+      },
+      {
+        $skip: skip,
+      },
+      {
+        $limit: limit,
+      },
+    ]);
 
-    // Get the total count of categories for the vendor
+    // Get the total count of categories (without pagination or product count for total calculation)
     const totalCategories = await Categories.countDocuments();
-
-    // Calculate total pages
     const totalPages = Math.ceil(totalCategories / limit);
 
-    // Response with categories and inline pagination details
     return handleResponse(
       res,
       200,
       true,
       "Product categories fetched successfully",
       {
-        categories,
+        categories: categoriesWithProductCount, // Now includes productCount
         totalCategories,
         totalPages,
         currentPage: page,
