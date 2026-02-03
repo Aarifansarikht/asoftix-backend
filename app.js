@@ -20,7 +20,9 @@ import blogRoute from "./routes/blog.routes.js";
 import categoryRoute from "./routes/category.routes.js";
 import productRoute from "./routes/product.routes.js";
 import careerRoute from "./routes/career.routes.js";
-
+import projectRoute from "./routes/project.route.js";
+import leadRoute from "./routes/lead.route.js";
+import statsRoutes from "./routes/stats.route.js";
 //routes declaration
 app.use("/api/file", fileRoute);
 app.use("/api/admin", adminRoute);
@@ -29,5 +31,7 @@ app.use("/api/blog", blogRoute);
 app.use("/api/category", categoryRoute);
 app.use("/api/product", productRoute);
 app.use("/api/career", careerRoute);
-
+app.use("/api/project", projectRoute);
+app.use("/api/lead", leadRoute);
+app.use("/api/stats", statsRoutes);
 export default app;

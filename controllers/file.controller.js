@@ -18,11 +18,11 @@ export const uploadFile = async (req, res) => {
     const fileType = req.file.mimetype;
 
     if (fileType.startsWith("image")) {
-      folderName = "arolexpharma/images";
+      folderName = "asoftix/images";
     } else if (fileType.startsWith("video")) {
-      folderName = "arolexpharma/videos";
+      folderName = "asoftix/videos";
     } else if (fileType === "application/pdf") {
-      folderName = "arolexpharma/pdfs";
+      folderName = "asoftix/pdfs";
     }
 
     // Upload the file to Cloudinary
