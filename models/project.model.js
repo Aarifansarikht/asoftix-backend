@@ -8,6 +8,11 @@ const projectSchema = new mongoose.Schema(
       required: true,
       default: "mobile",
     },
+position: {
+  type: Number,
+  default: 0, // lower number = higher priority
+  index: true,
+},
 
     title: {
       type: String,

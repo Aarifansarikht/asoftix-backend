@@ -14,6 +14,7 @@ export const createProject = async (req, res) => {
       techStack,
       coverImage,
       screenshots,
+         position,
     } = req.body;
 
     if (
@@ -38,6 +39,7 @@ export const createProject = async (req, res) => {
       techStack,
       coverImage,
       screenshots: screenshots || [],
+       position: position ?? 0,
     });
 
     return handleResponse(
@@ -75,9 +77,12 @@ export const getAllProjects = async (req, res) => {
     }
 
     /* ---------------- QUERY ---------------- */
-    const projects = await Projects.find(filter)
+     const projects = await Projects.find(filter)
       .populate("category")
-      .sort({ createdAt: -1 })
+      .sort({
+        position: 1,      // ✅ POSITION FIRST
+        createdAt: -1,    // fallback
+      })
       .skip(skip)
       .limit(limit);
 
@@ -140,6 +145,7 @@ export const updateProject = async (req, res) => {
       "techStack",
       "coverImage",
       "screenshots",
+      "position", // ✅ NEW
     ];
 
     fields.forEach((field) => {
@@ -150,13 +156,7 @@ export const updateProject = async (req, res) => {
 
     await project.save();
 
-    return handleResponse(
-      res,
-      200,
-      true,
-      "Project updated successfully",
-      project
-    );
+    return handleResponse(res, 200, true, "Project updated successfully", project);
   } catch (error) {
     return handleResponse(res, 500, false, "Error updating project", {
       error: error.message,
